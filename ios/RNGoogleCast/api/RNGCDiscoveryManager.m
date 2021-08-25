@@ -47,15 +47,19 @@ RCT_EXPORT_MODULE()
 RCT_REMAP_METHOD(startDiscovery,
                  startDiscoveryResolver: (RCTPromiseResolveBlock) resolve
                  rejecter: (RCTPromiseRejectBlock) reject) {
-  [GCKCastContext.sharedInstance.discoveryManager startDiscovery];
-  resolve(nil);
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [GCKCastContext.sharedInstance.discoveryManager startDiscovery];
+    resolve(nil);
+  });
 }
 
 RCT_REMAP_METHOD(stopDiscovery,
                  stopDiscoveryResolver: (RCTPromiseResolveBlock) resolve
                  rejecter: (RCTPromiseRejectBlock) reject) {
-  [GCKCastContext.sharedInstance.discoveryManager stopDiscovery];
-  resolve(nil);
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [GCKCastContext.sharedInstance.discoveryManager stopDiscovery];
+    resolve(nil);
+  });
 }
 
 @end
